@@ -1,0 +1,7 @@
+{
+  "name": "LIEM AI TypeScript CI",
+  "description": "Lint, type check, and test a TypeScript package. Requires package.json with lint, typecheck and test scripts, and a committed package-lock.json.",
+  "iconName": "octicon code",
+  "categories": ["TypeScript", "JavaScript"],
+  "filePatterns": ["package.json$", "tsconfig.json$"]
+}

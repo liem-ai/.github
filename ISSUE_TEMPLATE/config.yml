@@ -1,0 +1,4 @@
+# Blank issues are disabled so that every issue carries the fields the
+# project board relies on. No external contact links are listed because no
+# verified public contact channels exist yet.
+blank_issues_enabled: false

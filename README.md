@@ -1,57 +1,62 @@
-# LIEM AI
+# LIEM AI organization configuration
 
-### Intelligence. Engineered.
+This is the special `.github` repository of the LIEM AI organization. It is
+**public**. It holds the organization profile, the default community files
+that GitHub applies to repositories without their own, and the shared
+engineering standards for the LIEM AI repository ecosystem.
 
-**Building the intelligence layer for the physical world.**
+The public organization profile is [`profile/README.md`](profile/README.md).
 
-LIEM AI (Large Intelligence Engineering Model) is an emerging
-AI research and engineering technology initiative focused on
-developing multimodal foundation models and intelligent systems
-for engineering, design, manufacturing, and industrial operations.
+> LIEM AI is in early research and development. This repository contains no
+> product, model, or research code, and nothing confidential.
 
-## Our Mission
+## Contents
 
-To empower engineers, designers, manufacturers, and industrial
-organizations with AI systems that understand engineering intent,
-technical knowledge, geometry, physics, and real-world constraints.
+| Path | Purpose |
+|---|---|
+| [`profile/README.md`](profile/README.md) | Public organization profile |
+| [`profile/assets/`](profile/assets) | Brand assets used by the profile |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`SECURITY.md`](SECURITY.md), [`SUPPORT.md`](SUPPORT.md), [`GOVERNANCE.md`](GOVERNANCE.md) | Organization-wide default community and policy files |
+| [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md) | Instructions for AI coding agents working in this repository |
+| [`ISSUE_TEMPLATE/`](ISSUE_TEMPLATE), [`PULL_REQUEST_TEMPLATE.md`](PULL_REQUEST_TEMPLATE.md) | Default issue forms and pull request template |
+| [`workflow-templates/`](workflow-templates) | GitHub Actions workflow templates offered to organization repositories |
+| [`registry/repositories.json`](registry/repositories.json) | Machine-readable registry of the planned repository ecosystem |
+| [`docs/`](docs) | Standards, registry documentation, and manual setup guides |
+| [`scripts/`](scripts) | Workspace bootstrap and validation scripts (standard-library Python) |
 
-## Our Vision
+## Documentation
 
-We envision a future where artificial intelligence works alongside
-engineers throughout the entire product lifecycle — from initial
-concept and design to simulation, manufacturing, quality assurance,
-and industrial operations.
+- [Brand guidelines](docs/BRAND_GUIDELINES.md)
+- [Development standards](docs/DEVELOPMENT_STANDARDS.md)
+- [Repository registry](docs/REPOSITORY_REGISTRY.md)
+- [Repository bootstrap and publishing](docs/REPOSITORY_BOOTSTRAP.md)
+- [Organization setup guide](docs/ORGANIZATION_SETUP.md)
+- [Access control](docs/ACCESS_CONTROL.md)
+- [GitHub Project setup](docs/GITHUB_PROJECT_SETUP.md)
+- [Phase 0 checklist](docs/PHASE_0_CHECKLIST.md)
 
-## Research Areas
+## Scripts
 
-- Engineering-specific large language models
-- Multimodal foundation models
-- Vision-language intelligence
-- Computational geometry and 3D understanding
-- Physics-informed machine learning
-- Engineering reasoning and verification
-- Agentic engineering systems
-- Industrial knowledge representation
-- Enterprise AI integration
-- Edge and private AI deployment
+Both scripts use only the Python standard library, make no network requests,
+and perform no Git operations.
 
-## Our Principles
+```bash
+# Preview, then create, baseline scaffolds beside this repository
+python scripts/bootstrap_workspace.py --workspace .. --initial --dry-run
+python scripts/bootstrap_workspace.py --workspace .. --initial
 
-- Engineering accuracy and reliability
-- Evidence-grounded intelligence
-- Human-centered engineering
-- Enterprise security and privacy
-- Interoperability across engineering systems
-- Responsible industrial automation
-- Reproducible research and evaluation
+# Validate the local workspace (read-only)
+python scripts/validate_workspace.py --workspace ..
+```
 
-## Development Status
+## What does not belong here
 
-LIEM AI is currently in its early research and development phase.
+Business strategy, proprietary architecture, customer information, financial
+plans, credentials, datasets, and model weights. See
+[`docs/ACCESS_CONTROL.md`](docs/ACCESS_CONTROL.md) for where each kind of
+content lives.
 
-We are building the foundational architecture, research
-infrastructure, and prototype engineering intelligence systems.
+## Licensing
 
----
-
-**LIEM AI — Intelligence. Engineered.**
+No license is granted for the contents of this repository. See
+[`GOVERNANCE.md`](GOVERNANCE.md).

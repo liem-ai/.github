@@ -1,0 +1,7 @@
+{
+  "name": "LIEM AI Schema Validation",
+  "description": "Parses every JSON file and checks that every *.schema.json file is a valid JSON Schema.",
+  "iconName": "octicon checklist",
+  "categories": ["Python"],
+  "filePatterns": [".*\\.schema\\.json$"]
+}

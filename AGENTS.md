@@ -1,0 +1,80 @@
+# AGENTS.md: .github
+
+Canonical instructions for AI coding agents and human contributors working in
+the LIEM AI `.github` repository. `CLAUDE.md` defers to this file.
+
+## 1. What this repository is
+
+The organization configuration repository. It is **public**. It contains the
+organization profile, default community files, issue and pull request
+templates, workflow templates, the repository registry, shared standards, and
+two workspace scripts.
+
+Boundaries:
+
+- Nothing confidential, ever: no business strategy, proprietary architecture,
+  customer information, financial plans, or unpublished research detail.
+  That content belongs in `liem-company` or `liem-architecture`.
+- No product, model, or research code.
+- No claims about customers, funding, partnerships, employees, benchmarks, or
+  released products. LIEM AI is in research and development; say so.
+- No unverified links, contact addresses, social accounts, or status badges.
+
+Because this repository is public, treat every edit as a publication.
+
+## 2. Before you change anything
+
+1. Read this file, `README.md`, and `docs/DEVELOPMENT_STANDARDS.md`.
+2. If the change affects the repository ecosystem, read
+   `registry/repositories.json` and `docs/REPOSITORY_REGISTRY.md`.
+3. For anything that depends on technical architecture, read the relevant
+   document in the `liem-architecture` repository; do not restate
+   architecture here.
+
+## 3. Git and GitHub
+
+The founder performs all Git operations manually through GitHub Desktop.
+
+- Never run `git add`, `commit`, `push`, `pull`, `init`, `reset`, `clean`,
+  `checkout`, `switch`, `merge`, `rebase`, `tag`, or any branch command.
+- Never create repositories, issues, projects, pull requests, or releases,
+  and never change organization or repository settings.
+- Never modify a `.git` directory.
+- Read-only inspection (`git status`, `git log`, `git diff`) is allowed.
+- Finish by proposing a commit message; do not claim anything was committed.
+
+## 4. Registry and standards
+
+- `registry/repositories.json` is the canonical registry. Repository names
+  must be unique, dependencies must reference registry entries, and the
+  dependency graph must stay acyclic.
+- After editing the registry, update `docs/REPOSITORY_REGISTRY.md` and the
+  YAML mirror in `liem-architecture` (`registry/repositories.yaml`), and run
+  the validator. Name the cross-repository change explicitly.
+- Adding, removing, or re-scoping a repository is an architectural change:
+  it needs an ADR in `liem-architecture` first.
+
+## 5. Scripts
+
+- `scripts/` is Python standard library only, with no network access and no
+  Git operations.
+- `bootstrap_workspace.py` must never overwrite or delete a file and must
+  stay idempotent. It must not embed confidential content.
+- `validate_workspace.py` must stay read-only.
+- Run both after changing either and report the real output.
+
+## 6. Workflow templates
+
+- Minimal `permissions`. No `pull_request_target`. No secrets. No deployment
+  or publishing steps.
+- A template must only run checks that the adopting repository can pass with
+  the files the template's `filePatterns` require.
+
+## 7. Honesty, security, and care
+
+- Never fabricate results, facts, or capabilities; describe planned work as
+  planned.
+- No secrets or credentials in any file.
+- Do not install software or dependencies, and do not make network requests.
+- Do not delete or overwrite files unrelated to the task.
+- Keep relative links working; the validator checks them.

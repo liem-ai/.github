@@ -1,0 +1,55 @@
+# LIEM AI workflow template: documentation validation.
+#
+# Checks that relative links in Markdown files point to files that exist.
+# It uses only the Python standard library, installs nothing, and makes no
+# network requests, so external URLs are not checked.
+#
+# Requirements in the adopting repository: at least one Markdown file.
+#
+# Pinning policy: replace version tags with reviewed full commit SHAs before
+# release work. See docs/DEVELOPMENT_STANDARDS.md in the .github repository.
+name: Documentation CI
+
+on:
+  push:
+    branches: [$default-branch]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  relative-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check relative Markdown links
+        run: |
+          python - <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+          from urllib.parse import unquote
+
+          link = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+          fence = re.compile(r"```.*?```", re.S)
+          broken = []
+          for path in Path(".").rglob("*.md"):
+              if ".git" in path.parts or "node_modules" in path.parts:
+                  continue
+              text = fence.sub("", path.read_text(encoding="utf-8", errors="replace"))
+              for target in link.findall(text):
+                  if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", target) or target.startswith("#"):
+                      continue
+                  relative = unquote(target.split("#")[0])
+                  if relative and not (path.parent / relative).exists():
+                      broken.append(f"{path}: {target}")
+          print("\n".join(broken) or "All relative links resolve.")
+          sys.exit(1 if broken else 0)
+          PY

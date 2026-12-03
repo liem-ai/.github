@@ -1,0 +1,47 @@
+name: Feature request
+description: Propose a capability or change, with its acceptance criteria.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Who needs this, and what can they not do today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Verifiable conditions that mean this is done.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Repository boundaries and cross-repository impact
+      description: Does this belong in this repository? Which other repositories or contracts change?
+    validations:
+      required: true
+  - type: dropdown
+    id: architecture
+    attributes:
+      label: Architectural impact
+      options:
+        - None
+        - Changes a public interface or contract (ADR required)
+        - Adds a dependency between repositories (ADR required)
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

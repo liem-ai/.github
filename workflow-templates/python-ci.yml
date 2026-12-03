@@ -1,0 +1,44 @@
+# LIEM AI workflow template: Python lint and unit tests.
+#
+# Requirements in the adopting repository:
+#   - pyproject.toml with a `dev` extra that provides ruff and pytest
+#   - a tests/ directory containing at least one test (pytest exits with an
+#     error when it collects no tests)
+#
+# Pinning policy: version tags are used here so the template stays readable.
+# Before a repository is used for release work, replace each tag with a
+# reviewed full commit SHA. See docs/DEVELOPMENT_STANDARDS.md in the .github
+# repository.
+name: Python CI
+
+on:
+  push:
+    branches: [$default-branch]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Format check
+        run: ruff format --check .
+      - name: Test
+        run: pytest

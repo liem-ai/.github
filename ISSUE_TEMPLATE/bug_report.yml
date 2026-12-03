@@ -1,0 +1,60 @@
+name: Bug report
+description: Something behaves incorrectly or differently from its documentation.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report security vulnerabilities here; follow the security policy.
+        Do not paste secrets, customer data, or proprietary engineering files.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: Describe the observed behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps, commands, or inputs. Use synthetic data only.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: The commit hash or version where you saw the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Python or Node version, and hardware if relevant.
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact
+      options:
+        - Incorrect engineering or numerical result
+        - Crash or failure
+        - Incorrect or missing documentation
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: This report contains no secrets, customer data, or confidential files.
+          required: true

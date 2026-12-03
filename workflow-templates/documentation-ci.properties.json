@@ -1,0 +1,7 @@
+{
+  "name": "LIEM AI Documentation CI",
+  "description": "Checks that relative links in Markdown files resolve. Standard library only; no network requests.",
+  "iconName": "octicon book",
+  "categories": ["Documentation"],
+  "filePatterns": [".*\\.md$"]
+}

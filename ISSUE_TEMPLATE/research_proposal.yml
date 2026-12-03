@@ -1,0 +1,58 @@
+name: Research proposal
+description: Propose an experiment or research direction with a testable hypothesis.
+title: "research: "
+labels: ["research"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Research question and hypothesis
+      description: State what you expect to observe and what would count as evidence against it.
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Method
+      description: Models, training or adaptation approach, and baselines for comparison.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data
+      description: Datasets, their versions, and the status of their license review. No customer data without recorded authorization.
+    validations:
+      required: true
+  - type: textarea
+    id: evaluation
+    attributes:
+      label: Evaluation plan
+      description: Benchmarks, metrics, and how training and evaluation data are kept separate.
+    validations:
+      required: true
+  - type: textarea
+    id: resources
+    attributes:
+      label: Compute and cost estimate
+      description: An estimate, labelled as an estimate. Paid resources need approval before use.
+    validations:
+      required: true
+  - type: textarea
+    id: reproducibility
+    attributes:
+      label: Reproducibility
+      description: Where configuration, seeds, code version, and results will be recorded.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks and limitations
+  - type: checkboxes
+    id: licensing
+    attributes:
+      label: Licensing
+      options:
+        - label: Licenses of all models, datasets, and code this work depends on are listed above, or marked as not yet reviewed.
+          required: true

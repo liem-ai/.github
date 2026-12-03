@@ -1,0 +1,63 @@
+# Secrets and credentials: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*service-account*.json
+secrets/
+
+# Customer and confidential engineering data: never commit
+customer_data/
+customer-data/
+confidential/
+
+# Datasets, model checkpoints and training outputs
+data/
+datasets/
+checkpoints/
+outputs/
+runs/
+wandb/
+mlruns/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+*.gguf
+*.h5
+*.parquet
+*.arrow
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+.next/
+coverage/
+*.tsbuildinfo
+
+# Local caches, editors and operating systems
+.cache/
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

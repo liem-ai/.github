@@ -1,0 +1,7 @@
+{
+  "name": "LIEM AI Python CI",
+  "description": "Ruff lint, Ruff format check, and pytest for a Python repository with a pyproject.toml and a dev extra.",
+  "iconName": "octicon package",
+  "categories": ["Python"],
+  "filePatterns": ["pyproject.toml$"]
+}

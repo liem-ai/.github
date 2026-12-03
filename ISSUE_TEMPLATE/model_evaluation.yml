@@ -1,0 +1,65 @@
+name: Model evaluation
+description: Request or record an evaluation of a model under documented conditions.
+title: "eval: "
+labels: ["evaluation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Record only measured results. Never enter estimated, expected, or
+        illustrative numbers as results. Result files follow the schemas in
+        the `liem-bench` repository.
+  - type: input
+    id: model
+    attributes:
+      label: Model and version
+      description: Exact identifier, revision or checkpoint hash, and provider.
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: Model type
+      options:
+        - Open-weight model
+        - Proprietary API model
+        - LIEM model
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Model license and review status
+    validations:
+      required: true
+  - type: textarea
+    id: benchmarks
+    attributes:
+      label: Benchmarks and dataset versions
+    validations:
+      required: true
+  - type: textarea
+    id: conditions
+    attributes:
+      label: Evaluation conditions
+      description: Prompt template, decoding parameters, tool access, seeds, hardware, and code version. Conditions must match those used for the models being compared.
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: Link to the result records. Leave empty until measured.
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Known limitations of this evaluation
+  - type: checkboxes
+    id: integrity
+    attributes:
+      label: Integrity
+      options:
+        - label: Evaluation data was not used to train or tune the evaluated model, as far as can be determined.
+          required: true
+        - label: Any numbers in this issue are measurements, not estimates.
+          required: true

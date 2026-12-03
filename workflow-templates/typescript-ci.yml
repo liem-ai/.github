@@ -1,0 +1,48 @@
+# LIEM AI workflow template: TypeScript lint, type check, and tests.
+#
+# FUTURE USE. No LIEM AI repository has a TypeScript package yet. Adopt this
+# template only once the repository has ALL of the following, otherwise the
+# workflow will fail:
+#   - package.json with `lint`, `typecheck`, and `test` scripts
+#   - a committed package-lock.json (required by `npm ci`)
+#   - a tsconfig.json with "strict": true
+#
+# If the repository standardises on another package manager, adapt the
+# install and cache steps accordingly; that choice is undecided.
+#
+# Pinning policy: replace version tags with reviewed full commit SHAs before
+# release work. See docs/DEVELOPMENT_STANDARDS.md in the .github repository.
+name: TypeScript CI
+
+on:
+  push:
+    branches: [$default-branch]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: typescript-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install
+        run: npm ci --ignore-scripts
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npm run typecheck
+      - name: Test
+        run: npm test
