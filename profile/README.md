@@ -106,8 +106,9 @@ Everything below is planned or in early development.
   and calculations they rest on.
 - **Human-centered engineering.** Consequential decisions stay with qualified
   people; the system supports their judgment.
-- **Enterprise security and privacy.** Customer engineering data is isolated
-  and is never used to train general models without explicit authorization.
+- **Enterprise security and privacy.** Customer engineering data will be
+  isolated and never used to train general models without explicit
+  authorization.
 - **Interoperability.** Systems are built around documented interfaces and
   existing engineering formats.
 - **Responsible industrial automation.** Capabilities are stated with their

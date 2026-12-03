@@ -523,7 +523,7 @@ Organization profile and shared standards.
 - **Status:** active
 - **Expected deliverables:** Organization profile; Shared standards and templates; Registry, bootstrap and validation scripts
 - **Responsible discipline:** Engineering operations
-- **License decision:** no license file (all rights reserved by default); founder decision pending
+- **License decision:** no license file; no rights granted; founder decision pending
 
 ### `liem-company`
 

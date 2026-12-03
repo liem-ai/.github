@@ -31,11 +31,17 @@ and model output is untrusted input.
 
 ## Baseline controls
 
+These are the controls LIEM AI requires. They are **requirements, not a
+description of what is already in place**: no customer-facing system exists
+yet, and several organization settings are still to be applied. Each control
+must be implemented before the activity it protects begins.
+
 ### Access
 
 - **Least privilege.** Access is granted per repository, at the lowest role
   that allows the work, and removed when no longer needed.
-- **Multi-factor authentication** is required for every organization member.
+- **Multi-factor authentication** must be enabled by every organization
+  member.
 - **Repository visibility.** Private by default. Only the `.github` repository
   is public. Changing visibility requires an owner's decision.
 - **Model access controls.** Access to model checkpoints and inference
@@ -55,7 +61,8 @@ and model output is untrusted input.
 - Every dependency, model, and dataset needs a license review before use.
 - Dependencies are declared with version constraints, and lock files are
   committed where the ecosystem supports them.
-- Automated dependency alerts are enabled where the GitHub plan provides them.
+- Automated dependency alerts must be enabled where the GitHub plan provides
+  them.
 - GitHub Actions run with minimal `permissions`, never use
   `pull_request_target` to run untrusted code, and are to be pinned to
   reviewed full commit SHAs before release work begins.
@@ -64,16 +71,16 @@ and model output is untrusted input.
 ### Customer data and intellectual property
 
 - **Tenant isolation.** Each customer's data, indexes, and derived artifacts
-  are logically isolated, and every access path is checked for tenant scope.
-- **Encryption.** Data is encrypted in transit and at rest. Algorithms and key
+  must be logically isolated, and every access path checked for tenant scope.
+- **Encryption.** Data must be encrypted in transit and at rest. Algorithms and key
   management are to be specified in the security architecture.
-- **Customer IP protection.** Customer engineering data is never committed to
-  a repository and never used to train general models without explicit,
+- **Customer IP protection.** Customer engineering data must never be
+  committed to a repository or used to train general models without explicit,
   recorded authorization.
-- **Data retention.** Retention and deletion periods are defined per data
+- **Data retention.** Retention and deletion periods must be defined per data
   class before any customer data is accepted. They are not yet defined.
 - **Audit trails.** Access to customer data, model invocations, tool
-  executions, and approvals are recorded in append-only logs.
+  executions, and approvals must be recorded in append-only logs.
 
 ### Execution safety
 

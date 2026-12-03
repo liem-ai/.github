@@ -65,6 +65,7 @@ REQUIRED_BY_NAME = {
         "workflow-templates/python-ci.yml", "workflow-templates/python-ci.properties.json",
         "workflow-templates/documentation-ci.yml", "workflow-templates/documentation-ci.properties.json",
         "workflow-templates/typescript-ci.yml", "workflow-templates/typescript-ci.properties.json",
+        "workflow-templates/schema-validation.yml", "workflow-templates/schema-validation.properties.json",
         "docs/ORGANIZATION_SETUP.md", "docs/DEVELOPMENT_STANDARDS.md", "docs/REPOSITORY_REGISTRY.md",
         "docs/REPOSITORY_BOOTSTRAP.md", "docs/GITHUB_PROJECT_SETUP.md", "docs/ACCESS_CONTROL.md",
         "docs/PHASE_0_CHECKLIST.md", "docs/BRAND_GUIDELINES.md", "profile/assets/liem-logo.png",
