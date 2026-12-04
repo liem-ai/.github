@@ -1,7 +1,10 @@
 # GitHub Project Setup
 
 Manual setup of the organization-level GitHub Project used to plan LIEM AI
-development. Nothing here has been created remotely. GitHub Projects is
+development. This guide was written before the project existed and is kept
+as the original proposal; the founder has since created the project, and its
+configuration differs from this proposal in places (fields and views). When
+written, nothing here had been created remotely. GitHub Projects is
 available to organizations on the Free plan; confirm any limits on the
 current pricing page.
 

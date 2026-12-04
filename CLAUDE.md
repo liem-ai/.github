@@ -13,3 +13,4 @@ The rules most often broken:
 3. No fabricated results, customers, partnerships, or capabilities.
 4. Registry changes need an ADR in `liem-architecture` and a validator run.
 5. Scripts stay standard-library only, offline, and non-destructive.
+6. Work from a GitHub issue; never close an issue or change a project status, and keep private planning out of this repository.

@@ -78,3 +78,24 @@ The founder performs all Git operations manually through GitHub Desktop.
 - Do not install software or dependencies, and do not make network requests.
 - Do not delete or overwrite files unrelated to the task.
 - Keep relative links working; the validator checks them.
+
+## 8. Issue-driven work
+
+Work in this repository is tracked as GitHub issues with a stable identifier
+of the form `ORG-NNN`. They are listed in
+[`docs/DEVELOPMENT_BACKLOG.md`](docs/DEVELOPMENT_BACKLOG.md).
+
+- Before substantive work, read this file, `README.md`, and the issue. Name
+  the issue identifier, the intended deliverables, the checks you will run,
+  and what is out of scope.
+- Stay within the issue's scope. Do not refactor unrelated content.
+- Report only checks you ran and results you observed.
+- Finish with: the issue identifier, a summary, files created and modified,
+  the checks run and their real results, an assessment against the issue's
+  acceptance criteria, known limitations, remaining work, a suggested commit
+  message, and a suggested issue status update.
+- Never close an issue or change a project status unless separately and
+  explicitly authorized.
+- Planning for the private repositories is not recorded or referenced here.
+  Do not copy issue lists, dependency data, budgets, research plans, or
+  security configuration from a private repository into this one.

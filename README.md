@@ -34,6 +34,7 @@ The public organization profile is [`profile/README.md`](profile/README.md).
 - [Access control](docs/ACCESS_CONTROL.md)
 - [GitHub Project setup](docs/GITHUB_PROJECT_SETUP.md)
 - [Phase 0 checklist](docs/PHASE_0_CHECKLIST.md)
+- [Development backlog for this repository](docs/DEVELOPMENT_BACKLOG.md)
 
 ## Scripts
 
