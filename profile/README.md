@@ -122,7 +122,7 @@ A direction, not a schedule. No dates are implied.
 
 | Phase | Focus | Status |
 |:--|:--|:--|
-| 0 | Organization foundation: standards, governance, repository ecosystem | In progress |
+| 0 | Organization foundation: standards, governance, repository ecosystem | Complete |
 | 1 | Master architecture and shared interfaces | Planned |
 | 2 | Foundation model baselines, data pipelines, and benchmarks | Planned |
 | 3 | Engineering intelligence: geometry, calculation, knowledge, verification | Planned |
