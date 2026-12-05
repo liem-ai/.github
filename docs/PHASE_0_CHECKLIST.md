@@ -26,33 +26,37 @@ repository at `planning/PHASE_0_COMPLETION_REPORT.md`.
 
 ## Manual actions for the founder
 
+Items ticked on 2026-12-05 are supported by an audit of the organization on
+GitHub carried out on 4 and 5 December 2026. The audit record is kept
+privately.
+
 ### Publish
 
-- [ ] Review and commit the `.github` changes in GitHub Desktop, then push
+- [x] Review and commit the `.github` changes in GitHub Desktop, then push
 - [ ] Confirm the profile appears on the organization page, with the logo and diagram, in light and dark themes
-- [ ] Create and publish `liem-architecture` as private
-- [ ] Create and publish `liem-company` as private
-- [ ] Create and publish `liem-core`, `liem-vision`, `liem-data`, `liem-bench`, `liem-tools`, `liem-platform` as private
-- [ ] Confirm each new repository shows as Private on github.com
-- [ ] Check the Actions tab of each Python repository after its first push
+- [x] Create and publish `liem-architecture` as private
+- [x] Create and publish `liem-company` as private
+- [x] Create and publish `liem-core`, `liem-vision`, `liem-data`, `liem-bench`, `liem-tools`, `liem-platform` as private
+- [x] Confirm each new repository shows as Private on github.com
+- [x] Check the Actions tab of each Python repository after its first push
 
 ### Configure the organization
 
-- [ ] Require two-factor authentication for all members
-- [ ] Set base permissions to "No permission"
-- [ ] Restrict repository creation, visibility change, forking, and deletion
-- [ ] Confirm the default branch name is `main`
-- [ ] Restrict GitHub Actions to selected actions with read-only default permissions
-- [ ] Enable Dependabot alerts
-- [ ] Enable private vulnerability reporting on `.github`, if available
-- [ ] Protect `main` on `.github` with a ruleset, if the plan allows
-- [ ] Record which settings the current plan did not allow
+- [x] Require two-factor authentication for all members
+- [x] Set base permissions to "No permission"
+- [ ] Restrict repository creation, visibility change, forking, and deletion (visibility change, private forking and deletion are restricted; repository creation is not fully restricted)
+- [x] Confirm the default branch name is `main` (all nine repositories use `main`)
+- [x] Restrict GitHub Actions to selected actions with read-only default permissions
+- [x] Enable Dependabot alerts
+- [x] Enable private vulnerability reporting on `.github`, if available
+- [x] Protect `main` on `.github` with a ruleset, if the plan allows
+- [x] Record which settings the current plan did not allow
 
 ### Project management
 
-- [ ] Create the project "LIEM AI — Master Development Roadmap"
-- [ ] Add the status options, custom fields, and views
-- [ ] Load the initial backlog from `liem-architecture`
+- [x] Create the project "LIEM AI — Master Development Roadmap"
+- [x] Add the status options, custom fields, and views
+- [x] Load the backlog (issues were created directly in each repository and added to the project)
 
 ### Decisions only the founder can make
 
