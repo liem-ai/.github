@@ -31,7 +31,8 @@ described in [`ORGANIZATION_SETUP.md`](ORGANIZATION_SETUP.md).
 | Datasets, model checkpoints | Controlled artifact storage (pending), never a repository | Not applicable |
 | Customer data | Customer-isolated storage (pending), never a repository | Not applicable |
 
-The recommended visibility of all 28 planned repositories is recorded in
+The recommended visibility of each planned repository is recorded in a
+private registry. Public repositories are listed in
 [`registry/repositories.json`](../registry/repositories.json).
 
 ## Access tiers

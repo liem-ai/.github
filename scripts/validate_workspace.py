@@ -6,11 +6,16 @@ workspace directory. Nothing is modified and no network request is made.
 Standard library only; YAML files are parsed only if PyYAML happens to be
 installed, otherwise that check is reported as skipped.
 
+Two registries exist. The public one, in this repository, lists public
+repositories only. The detailed one is private and is used when its
+repository is checked out in the workspace, or when --registry names it.
+Without it, only the public repositories are checked.
+
 Exit codes: 0 no errors, 1 errors found (or warnings with --strict),
 2 the validator could not run.
 
 Usage:
-    python scripts/validate_workspace.py --workspace /path/to/LIEM-AI
+    python scripts/validate_workspace.py --workspace /path/to/LIEM-AI [--registry FILE]
 """
 
 from __future__ import annotations
@@ -23,7 +28,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import unquote
 
-REGISTRY_PATH = Path(__file__).resolve().parent.parent / "registry" / "repositories.json"
+PUBLIC_REGISTRY_PATH = Path(__file__).resolve().parent.parent / "registry" / "repositories.json"
+DETAILED_REGISTRY = ("liem-architecture", "registry", "repositories.json")
+PUBLIC_FIELDS = ("name", "description", "kind", "recommended_visibility", "status")
 
 MAX_FILE_BYTES = 5 * 1024 * 1024
 MAX_TEXT_SCAN_BYTES = 1024 * 1024
@@ -72,17 +79,6 @@ REQUIRED_BY_NAME = {
         "scripts/bootstrap_workspace.py", "scripts/validate_workspace.py",
         "registry/repositories.json",
     ),
-    "liem-company": (
-        "strategy/COMPANY_VISION.md", "product/MASTER_PRD.md", "product/MVP_SCOPE.md",
-        "operations/RISK_REGISTER.md", "legal/IP_STRATEGY.md", "planning/MASTER_ROADMAP.md",
-        "planning/DECISION_LOG.md",
-    ),
-    "liem-architecture": (
-        "architecture/MASTER_ARCHITECTURE.md", "architecture/SECURITY_ARCHITECTURE.md",
-        "specifications/INTERFACE_STANDARDS.md", "registry/repositories.yaml", "registry/components.yaml",
-        "roadmap/DEVELOPMENT_PHASES.md", "roadmap/DEPENDENCY_GRAPH.md", "roadmap/INITIAL_BACKLOG.csv",
-    ),
-    "liem-platform": ("docs/PRD.md", "docs/ARCHITECTURE.md"),
 }  # fmt: skip
 
 # Basic, non-invasive credential patterns. Matches are reported by location
@@ -229,13 +225,34 @@ def check_registry(registry: dict, report: Report) -> None:
     )
 
 
+def check_public_registry(public: dict, detailed: dict | None) -> list[str]:
+    """The public registry lists public repositories only, with public fields only."""
+    problems = []
+    by_name = {repo.get("name"): repo for repo in (detailed or {}).get("repositories", [])}
+    for index, repo in enumerate(public.get("repositories", [])):
+        label = repo.get("name", f"entry {index}")
+        problems += [f"{label}: missing field '{key}'" for key in PUBLIC_FIELDS if key not in repo]
+        problems += [f"{label}: field '{key}' does not belong in the public registry" for key in repo if key not in PUBLIC_FIELDS]
+        if repo.get("recommended_visibility") != "public":
+            problems.append(f"{label}: only public repositories are listed in the public registry")
+        if detailed is not None:
+            source = by_name.get(repo.get("name"), {})
+            problems += [
+                f"{label}: '{key}' differs from the detailed registry"
+                for key in PUBLIC_FIELDS
+                if key in repo and repo[key] != source.get(key)
+            ]
+    problems += [f"top-level key '{key}' does not belong in the public registry" for key in public if key not in ("schema_version", "organization", "notes", "repositories")]
+    return problems
+
+
 def required_files(repo: dict) -> tuple[str, ...]:
     files = COMMON_FILES
     if repo["kind"] in ("python", "platform"):
         files += CODE_FILES
     if repo["kind"] == "python":
         files += PYTHON_FILES
-    return files + REQUIRED_BY_NAME.get(repo["name"], ())
+    return files + REQUIRED_BY_NAME.get(repo["name"], ()) + tuple(repo.get("required_files", ()))
 
 
 def check_markdown_links(path: Path, text: str, root: Path) -> list[str]:
@@ -352,7 +369,7 @@ def check_repository(repo: dict, workspace: Path, report: Report, yaml_module) -
 
 def check_yaml_mirror(registry: dict, workspace: Path, report: Report, yaml_module) -> None:
     mirror = workspace / "liem-architecture" / "registry" / "repositories.yaml"
-    name = "registry: YAML mirror in liem-architecture matches the JSON"
+    name = "registry: YAML mirror matches the detailed JSON registry"
     if yaml_module is None:
         report.skipped.append(f"{name} (PyYAML is not installed; nothing was installed to run it)")
     elif not mirror.is_file():
@@ -363,7 +380,7 @@ def check_yaml_mirror(registry: dict, workspace: Path, report: Report, yaml_modu
         except Exception as error:
             report.check(name, [f"mirror does not parse: {error}"])
             return
-        report.check(name, [] if same else ["contents differ; regenerate the mirror from registry/repositories.json"])
+        report.check(name, [] if same else ["contents differ; regenerate the mirror from the detailed JSON registry"])
 
 
 def load_yaml_module():
@@ -377,6 +394,7 @@ def load_yaml_module():
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--workspace", required=True, type=Path, help="Directory containing the repositories side by side.")
+    parser.add_argument("--registry", type=Path, help="Detailed registry file. Default: the one in the workspace, if present.")
     parser.add_argument("--strict", action="store_true", help="Treat warnings as errors.")
     parser.add_argument("--quiet", action="store_true", help="Do not list passed checks.")
     return parser.parse_args(argv)
@@ -403,12 +421,17 @@ def main(argv: list[str]) -> int:
     if not workspace.is_dir():
         print(f"error: workspace directory does not exist: {workspace}", file=sys.stderr)
         return 2
+    detailed_path = args.registry or workspace.joinpath(*DETAILED_REGISTRY)
     try:
-        registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
-        if "divisions" not in registry or "repositories" not in registry:
+        public = json.loads(PUBLIC_REGISTRY_PATH.read_text(encoding="utf-8"))
+        detailed = json.loads(detailed_path.read_text(encoding="utf-8")) if detailed_path.is_file() else None
+        if "repositories" not in public or (detailed is not None and not {"divisions", "repositories"} <= set(detailed)):
             raise KeyError("divisions or repositories")
     except (OSError, ValueError, KeyError) as error:
-        print(f"error: cannot load the registry at {REGISTRY_PATH}: {error}", file=sys.stderr)
+        print(f"error: cannot load the registry: {error}", file=sys.stderr)
+        return 2
+    if args.registry and detailed is None:
+        print(f"error: no registry file at {detailed_path}", file=sys.stderr)
         return 2
 
     yaml_module = load_yaml_module()
@@ -417,18 +440,22 @@ def main(argv: list[str]) -> int:
         report.skipped.append("YAML syntax validation (PyYAML is not installed; nothing was installed to run it)")
     report.skipped.append("External URL checks (the validator makes no network requests)")
 
-    check_registry(registry, report)
-    check_yaml_mirror(registry, workspace, report, yaml_module)
+    report.check("public registry: public repositories and public fields only", check_public_registry(public, detailed))
+    if detailed is None:
+        report.skipped.append("Detailed registry checks and private repositories (the detailed registry is not in this workspace)")
+    else:
+        check_registry(detailed, report)
+        check_yaml_mirror(detailed, workspace, report, yaml_module)
 
     missing = []
-    for repo in registry["repositories"]:
+    for repo in (detailed or public)["repositories"]:
         if (workspace / repo["name"]).is_dir():
             check_repository(repo, workspace, report, yaml_module)
         elif repo.get("initial_workspace"):
             missing.append(f"{repo['name']}: expected in the initial workspace but not found")
     report.check("workspace: expected repository directories", missing)
 
-    print(f"LIEM AI workspace validation\nWorkspace: {workspace}\nRegistry: {REGISTRY_PATH}")
+    print(f"LIEM AI workspace validation\nWorkspace: {workspace}\nRegistry: {detailed_path if detailed else PUBLIC_REGISTRY_PATH}")
     print_report(report, args.quiet)
     return 1 if report.errors or (args.strict and report.warnings) else 0
 

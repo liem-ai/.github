@@ -20,7 +20,7 @@ The public organization profile is [`profile/README.md`](profile/README.md).
 | [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md) | Instructions for AI coding agents working in this repository |
 | [`ISSUE_TEMPLATE/`](ISSUE_TEMPLATE), [`PULL_REQUEST_TEMPLATE.md`](PULL_REQUEST_TEMPLATE.md) | Default issue forms and pull request template |
 | [`workflow-templates/`](workflow-templates) | GitHub Actions workflow templates offered to organization repositories |
-| [`registry/repositories.json`](registry/repositories.json) | Machine-readable registry of the planned repository ecosystem |
+| [`registry/repositories.json`](registry/repositories.json) | Machine-readable list of the organization's public repositories |
 | [`docs/`](docs) | Standards, registry documentation, and manual setup guides |
 | [`scripts/`](scripts) | Workspace bootstrap and validation scripts (standard-library Python) |
 
@@ -39,7 +39,9 @@ The public organization profile is [`profile/README.md`](profile/README.md).
 ## Scripts
 
 Both scripts use only the Python standard library, make no network requests,
-and perform no Git operations.
+and perform no Git operations. They read a private registry from the
+workspace; without it, the validator checks public repositories only and the
+bootstrap script does nothing.
 
 ```bash
 # Preview, then create, baseline scaffolds beside this repository

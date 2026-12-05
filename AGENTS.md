@@ -25,8 +25,9 @@ Because this repository is public, treat every edit as a publication.
 ## 2. Before you change anything
 
 1. Read this file, `README.md`, and `docs/DEVELOPMENT_STANDARDS.md`.
-2. If the change affects the repository ecosystem, read
-   `registry/repositories.json` and `docs/REPOSITORY_REGISTRY.md`.
+2. If the change affects the repository ecosystem, read the detailed
+   registry in the private `liem-architecture` repository. The registry in
+   this repository lists public repositories only.
 3. For anything that depends on technical architecture, read the relevant
    document in the `liem-architecture` repository; do not restate
    architecture here.
@@ -45,12 +46,13 @@ The founder performs all Git operations manually through GitHub Desktop.
 
 ## 4. Registry and standards
 
-- `registry/repositories.json` is the canonical registry. Repository names
-  must be unique, dependencies must reference registry entries, and the
-  dependency graph must stay acyclic.
-- After editing the registry, update `docs/REPOSITORY_REGISTRY.md` and the
-  YAML mirror in `liem-architecture` (`registry/repositories.yaml`), and run
-  the validator. Name the cross-repository change explicitly.
+- `registry/repositories.json` here lists **public repositories only**, with
+  their name, description, kind, visibility and status. Never add a private
+  or planned repository to it, or any other field.
+- The detailed registry is private and canonical in `liem-architecture`.
+  Repository names must be unique, dependencies must reference registry
+  entries, and the dependency graph must stay acyclic. After editing it,
+  regenerate its YAML mirror and run the validators.
 - Adding, removing, or re-scoping a repository is an architectural change:
   it needs an ADR in `liem-architecture` first.
 

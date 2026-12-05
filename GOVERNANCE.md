@@ -18,7 +18,7 @@ privately and nothing here should be read as a claim that they exist.
 | Decisions local to one repository | ADRs in that repository's `docs/adr/` |
 | Business, product, legal, and financial decisions | The private `liem-company` repository |
 | Organization-wide engineering standards | [`docs/DEVELOPMENT_STANDARDS.md`](docs/DEVELOPMENT_STANDARDS.md) |
-| The set of repositories and their boundaries | [`registry/repositories.json`](registry/repositories.json) |
+| The set of repositories and their boundaries | A private registry. Public repositories are listed in [`registry/repositories.json`](registry/repositories.json) |
 
 An architectural change is written as an ADR and accepted **before** it is
 implemented. Silent architectural change is not permitted, by people or by AI
@@ -26,8 +26,8 @@ coding agents.
 
 ## Repository rules
 
-- A repository is created only if it is in the registry. To add one, update
-  the registry first, including its boundaries and dependencies.
+- A repository is created only if it is in the private registry. To add
+  one, update that registry first, including its boundaries and dependencies.
 - Repositories are private by default. Only `.github` is public.
 - Dependencies between repositories must remain acyclic.
 - Git operations are performed by the founder through GitHub Desktop. AI

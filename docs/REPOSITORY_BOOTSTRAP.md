@@ -123,8 +123,9 @@ All eight initial repositories are recommended **private**.
 ## 7. Adding a repository later
 
 1. Write an ADR in `liem-architecture` for the new repository or scope change.
-2. Add or update its entry in `registry/repositories.json`, and update the
-   YAML mirror in `liem-architecture`.
+2. Add or update its entry in the private registry in `liem-architecture`,
+   and regenerate its YAML mirror. If the repository is public, also add it
+   to `registry/repositories.json` here.
 3. Run the validator.
 4. Generate the scaffold with `--repos <name>`, write its specific
    documentation, and publish it as above.

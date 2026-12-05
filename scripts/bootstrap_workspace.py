@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Create baseline local scaffolds for LIEM AI repositories.
 
-The script reads ``registry/repositories.json`` and writes a small, generic set
-of files for each requested repository into an explicit workspace directory.
+The script reads the detailed repository registry and writes a small, generic
+set of files for each requested repository into an explicit workspace
+directory. The detailed registry is private: it is read from the workspace
+(``liem-architecture/registry/repositories.json``) or from ``--registry``.
 
 Guarantees:
   * standard library only, no network access, no Git operations;
@@ -27,7 +29,7 @@ import sys
 from pathlib import Path
 from string import Template
 
-REGISTRY_PATH = Path(__file__).resolve().parent.parent / "registry" / "repositories.json"
+DETAILED_REGISTRY = ("liem-architecture", "registry", "repositories.json")
 PYTHON_VERSION = "3.11"
 
 GITIGNORE = """\
@@ -453,8 +455,8 @@ def bullet_list(items: list[str]) -> str:
     return "\n".join(f"- {item}" for item in items) if items else "- None"
 
 
-def load_registry() -> dict:
-    with REGISTRY_PATH.open(encoding="utf-8") as handle:
+def load_registry(path: Path) -> dict:
+    with path.open(encoding="utf-8") as handle:
         return json.load(handle)
 
 
@@ -547,13 +549,19 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--repos", help="Comma-separated repository names from the registry.")
     group.add_argument("--initial", action="store_true", help="The repositories marked initial_workspace in the registry.")
+    parser.add_argument("--registry", type=Path, help="Detailed registry file. Default: the one in the workspace.")
     parser.add_argument("--dry-run", action="store_true", help="Report actions without writing anything.")
     return parser.parse_args(argv)
 
 
 def main(argv: list[str]) -> int:
     args = parse_args(argv)
-    registry = load_registry()
+    registry_path = args.registry or args.workspace.expanduser().resolve().joinpath(*DETAILED_REGISTRY)
+    try:
+        registry = load_registry(registry_path)
+    except (OSError, ValueError) as error:
+        print(f"error: cannot read the detailed registry at {registry_path}: {error}", file=sys.stderr)
+        return 2
     by_name = {repo["name"]: repo for repo in registry["repositories"]}
 
     if args.initial:
