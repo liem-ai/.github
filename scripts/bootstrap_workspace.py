@@ -428,9 +428,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  lint-and-test:
+  # Lint and test are independent jobs: a lint failure must never stop the tests from running.
+  lint:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       # Pinning policy: replace version tags with reviewed full commit SHAs
       # before this repository is used for release work.
@@ -446,6 +447,19 @@ jobs:
         run: ruff check .
       - name: Format check
         run: ruff format --check .
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "$python"
+      - name: Install
+        run: python -m pip install -e ".[dev]"
       - name: Test
         run: pytest
 """)

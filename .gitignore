@@ -61,3 +61,8 @@ coverage/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Internal review and annotation exports must never enter this public repository.
+# They belong in liem-data's external storage (LIEM_DATA_ROOT/annotations).
+*Annotation_Review*
+*annotation_review*
