@@ -75,8 +75,9 @@ __pycache__/
 .venv/
 venv/
 *.egg-info/
-build/
-dist/
+# Anchored: an unanchored 'build/' also ignores a source package named build.
+/build/
+/dist/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
