@@ -186,14 +186,15 @@ If a task falls outside these boundaries, stop and say which repository owns it.
 
 ## 3. Git and GitHub
 
-The founder performs all Git operations manually through GitHub Desktop.
+An agent working for the founder may commit, push, and merge.
 
-- Never run `git add`, `commit`, `push`, `pull`, `init`, `reset`, `clean`,
-  `checkout`, `switch`, `merge`, `rebase`, `tag`, or any branch command.
-- Never create repositories, pull requests, releases, or change remote settings.
-- Never modify a `.git` directory.
-- Read-only inspection (`git status`, `git log`, `git diff`) is allowed.
-- Finish by proposing a commit message; do not claim anything was committed.
+- Run this repository's checks before committing. Use `<type>: <description>`
+  commit messages, and list every push to the founder.
+- Ask first before rewriting history or deleting a branch.
+- Never create repositories, pull requests, or releases, and never change
+  repository settings, visibility included.
+- Never modify a `.git` directory by hand.
+- Never claim that something was committed or pushed unless it was.
 
 ## 4. Architecture
 
@@ -258,7 +259,7 @@ disagreement should be reported.
 
 The rules most often broken:
 
-1. No Git write operations of any kind. The founder commits through GitHub Desktop.
+1. Commit and push only after the checks pass. Ask before rewriting history or deleting branches.
 2. No fabricated results, and no stubs presented as working features.
 3. No secrets, customer data, datasets, or model weights in the repository.
 4. No silent architectural change: write an ADR first.

@@ -147,8 +147,9 @@ The security baseline is [`SECURITY.md`](../SECURITY.md). In daily work:
 - Work happens on short-lived branches and reaches `main` by pull request.
 - Commit messages use `<type>: <description>` with `feat`, `fix`, `refactor`,
   `docs`, `test`, `chore`, `perf`, or `ci`.
-- At present all Git operations are performed by the founder through GitHub
-  Desktop. AI coding agents never perform Git write operations.
+- AI coding agents working for the founder may commit, push, and merge after
+  the checks pass, and list every push to the founder. They ask before
+  rewriting history or deleting a branch.
 
 ## 9. Architecture decision records
 

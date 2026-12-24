@@ -30,8 +30,9 @@ coding agents.
   one, update that registry first, including its boundaries and dependencies.
 - Repositories are private by default. Only `.github` is public.
 - Dependencies between repositories must remain acyclic.
-- Git operations are performed by the founder through GitHub Desktop. AI
-  coding agents do not commit, push, branch, tag, or publish.
+- AI coding agents working for the founder may commit, push, and merge under
+  the rules in each repository's `AGENTS.md`. They ask the founder before
+  publishing content here, rewriting history, or deleting a branch.
 
 ## Intellectual property and licensing
 
