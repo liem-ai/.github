@@ -7,7 +7,7 @@ disagreement should be reported.
 
 The rules most often broken:
 
-1. No Git write operations of any kind. The founder commits through GitHub Desktop.
+1. Commit and push only what the founder has approved for this public repository. Ask before rewriting history or deleting branches.
 2. This repository is public: nothing confidential, and no unverified claims,
    links, contacts, or badges.
 3. No fabricated results, customers, partnerships, or capabilities.

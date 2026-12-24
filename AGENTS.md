@@ -34,15 +34,17 @@ Because this repository is public, treat every edit as a publication.
 
 ## 3. Git and GitHub
 
-The founder performs all Git operations manually through GitHub Desktop.
+An agent working for the founder may commit, push, and merge.
 
-- Never run `git add`, `commit`, `push`, `pull`, `init`, `reset`, `clean`,
-  `checkout`, `switch`, `merge`, `rebase`, `tag`, or any branch command.
+- This repository is public, so a push is a publication. Get the founder's
+  approval before adding or changing content here.
+- Run the validator before committing. Use `<type>: <description>` commit
+  messages, and list every push to the founder.
+- Ask first before rewriting history or deleting a branch.
 - Never create repositories, issues, projects, pull requests, or releases,
-  and never change organization or repository settings.
-- Never modify a `.git` directory.
-- Read-only inspection (`git status`, `git log`, `git diff`) is allowed.
-- Finish by proposing a commit message; do not claim anything was committed.
+  and never change organization or repository settings, visibility included.
+- Never modify a `.git` directory by hand.
+- Never claim that something was committed or pushed unless it was.
 
 ## 4. Registry and standards
 
