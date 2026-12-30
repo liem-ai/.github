@@ -74,11 +74,14 @@ Create teams only when there are people to put in them.
 
 ## AI coding agents
 
-- Agents work on local files only. They do not authenticate with GitHub and
-  do not perform Git write operations.
+- An agent working for the founder may commit, push and merge after the
+  repository's checks pass. For the public `.github` repository it gets the
+  founder's approval of the content first.
 - An agent is given only the repositories needed for its task. Do not open
   `liem-company` in a session that does not need it.
-- Agent output is reviewed by a person before it is committed.
+- An agent lists every push to the founder. It asks first before rewriting
+  history or deleting a branch, and it never creates repositories, pull
+  requests or releases or changes settings.
 
 ## Onboarding and offboarding
 
