@@ -34,7 +34,10 @@ PUBLIC_FIELDS = ("name", "description", "kind", "recommended_visibility", "statu
 
 MAX_FILE_BYTES = 5 * 1024 * 1024
 MAX_TEXT_SCAN_BYTES = 1024 * 1024
-SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache"}
+SKIP_DIRS = {
+    ".git", "node_modules", ".venv", "venv", "__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache",
+    ".next",
+}  # fmt: skip
 DATA_OR_MODEL_SUFFIXES = {
     ".safetensors", ".ckpt", ".pt", ".pth", ".bin", ".onnx", ".gguf", ".h5", ".hdf5",
     ".parquet", ".arrow", ".npy", ".npz", ".pkl", ".pickle", ".tar", ".tgz", ".zip", ".7z",
