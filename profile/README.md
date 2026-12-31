@@ -125,7 +125,7 @@ A direction, not a schedule. No dates are implied.
 | 0 | Organization foundation: standards, governance, repository ecosystem | Complete |
 | 1 | Master architecture and shared interfaces | In progress |
 | 2 | Foundation model baselines, data pipelines, and benchmarks | In progress |
-| 3 | Engineering intelligence: geometry, calculation, knowledge, verification | Early work |
+| 3 | Engineering intelligence: geometry, calculation, knowledge, verification | In progress |
 | 4 | Integrated prototype | Early internal prototype |
 | 5 | Enterprise integration and private deployment | Planned |
 | 6 | Commercial validation | Planned |
@@ -138,14 +138,19 @@ A direction, not a schedule. No dates are implied.
 
 LIEM AI is developing its architecture, data pipelines, evaluation
 methodology, and deterministic engineering tools. An early internal prototype
-tries out the approach described above: it works on engineering tasks through
-real tools, asks a person before it changes a file, and records every step in
-a report. It runs on an existing open-weight model made by others, not on a
-LIEM AI model, and it can still make mistakes.
+tries out the approach described above. It works on small engineering tasks
+through real tools: checking circuit schematics, making simple parts and
+assemblies, calculating with units, testing control logic, and running basic
+motion and strength simulations. It asks a person before it changes a file
+and records every step in a report. It can still make mistakes, and its
+results have not been reviewed by qualified engineers.
 
-LIEM AI has not yet trained a model of its own. There are no released models,
-products, or benchmark results. We publish capability claims only after they
-have been measured under documented, reproducible conditions.
+The prototype runs on an existing open-weight model made by others. We have
+begun first internal experiments in training such a model further for
+engineering work. LIEM AI has not built a foundation model of its own. There
+are no released models, products, or benchmark results. We publish capability
+claims only after they have been measured under documented, reproducible
+conditions.
 
 Most LIEM AI repositories are private while this work is under way. The
 shared standards for the organization are public in the
